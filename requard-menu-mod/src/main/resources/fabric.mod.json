@@ -1,0 +1,1 @@
+{"schemaVersion": 1, "id": "requard", "version": "0.3.0", "name": "Requard Menu", "environment": "client", "entrypoints": {"client": ["pl.requard.menu.Requard"]}, "depends": {"minecraft": "1.21.1", "fabricloader": ">=0.16.0", "fabric-api": "*", "java": ">=21"}, "mixins": ["requard.mixins.json"]}
