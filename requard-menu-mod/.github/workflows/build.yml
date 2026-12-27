@@ -1,0 +1,23 @@
+name: build
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: requard-menu-mod
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+      - run: gradle build --stacktrace
+      - run: gh release create build-${{ github.run_number }} build/libs/*.jar --title "Requard Menu" --notes "Automatyczna kompilacja"
+        env:
+          GH_TOKEN: ${{ github.token }}
